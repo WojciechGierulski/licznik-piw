@@ -20,7 +20,10 @@
       "Robert Kruger": 1
     }
   },
-  "assign": {},
+  "assign": {
+    "620": "Magdalena Chowicka",
+    "996": "Piech Bartłomiej"
+  },
   "skip_messages": [],
   "accept_messages": [
     1794928611446,

@@ -52,7 +52,7 @@ DEFAULT_CONFIG = {
     "aliases": {},          # {"Name in export or backfill": "Canonical name"}
     "exclude": [],          # people to drop entirely
     "backfill": {},         # beers from before this chat: {"date": "2026-11-02", "beers": {"Name": n}}
-    "assign": {},           # gap numbers decided by hand: {"53": "Name"}
+    "assign": {},           # numbers decided by hand: a gap, or a number in someone's post meant for another person
     "skip_messages": [],    # timestamp_ms of counter posts rejected by hand (VAR)
     "accept_messages": [],  # timestamp_ms of counter posts credited without a photo (VAR forgave)
     "manual_badges": {},    # badges the group confirmed by hand: {"Name": ["splitg"]}
@@ -359,9 +359,14 @@ def count_beers(msgs, cfg):
             extra = own - explicit
             gap, mine = gap[extra:], gap[:extra]
             explicit = own
+        handed = [n for n in run if n in assign]  # "619 ja i Magda 620": 620 is hers
+        for n in handed:
+            credit(p["ts"], assign[n], n, 1, "assigned")
+        explicit -= len(handed)
         taken = photos[:min(explicit, len(photos))]
         pool.take(taken)
-        credit(p["ts"], p["who"], top, explicit, "seq", reactions(p, taken), taken)
+        if explicit:
+            credit(p["ts"], p["who"], top, explicit, "seq", reactions(p, taken), taken)
 
         if gap:
             prev_ts = last[2] if last else p["ts"] - 6 * 3600 * 1000
