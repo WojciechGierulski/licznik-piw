@@ -128,6 +128,21 @@ h3 { font-size: 14px; color: var(--ink-2); font-weight: 600; }
 .meter > i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 1.2s cubic-bezier(.2, .8, .2, 1); }
 .meter-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-top: 6px; gap: 8px; }
 
+/* holiday season (festive.js): lights, snow, a Santa hat, greetings */
+.hero-banner.festive::after { display: none; }
+.hb-wish { font-size: 14px; font-weight: 600; color: #ffe7b0; margin-top: 4px; }
+.garland { position: absolute; top: 0; left: 0; right: 0; height: 20px; display: flex; justify-content: space-between; padding: 0 12px; pointer-events: none; z-index: 1; }
+.garland::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 22px; border-bottom: 1.5px solid rgba(20, 40, 20, .55); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.garland i { position: relative; width: 7px; height: 11px; margin-top: 5px; border-radius: 50% 50% 45% 45%; background: var(--bulb); box-shadow: 0 0 8px 2px var(--bulb); animation: blink 2.4s ease-in-out infinite alternate; }
+.garland i:nth-child(even) { margin-top: 8px; }
+.garland i:nth-child(4n+1) { --bulb: #ff4d4d; }
+.garland i:nth-child(4n+2) { --bulb: #4dd97a; animation-delay: -.6s; }
+.garland i:nth-child(4n+3) { --bulb: #ffd24d; animation-delay: -1.2s; }
+.garland i:nth-child(4n) { --bulb: #5aa8ff; animation-delay: -1.8s; }
+@keyframes blink { from { opacity: 1; } to { opacity: .35; box-shadow: 0 0 2px 0 var(--bulb); } }
+.hb-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .garland i { animation: none; } }
+
 /* the pint */
 .glass-wrap { text-align: center; }
 .glass { width: 150px; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .35)); overflow: visible; }

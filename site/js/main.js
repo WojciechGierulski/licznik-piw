@@ -10,6 +10,7 @@ import { renderRecords } from "./records.js";
 import { renderAchievements, renderLevels, wireBadges } from "./badges.js";
 import { renderMilestones, renderRookies, renderWeeks } from "./community.js";
 import { wireLightbox } from "./lightbox.js";
+import { decorate } from "./festive.js";
 
 // ---- theme: auto / light / dark, remembered per browser
 const THEMES = ["auto", "light", "dark"];
@@ -74,6 +75,7 @@ function init(data) {
   prepare(data);
   computeRules();
   renderHeader(data);
+  decorate();
   revealOnScroll();
   renderThemed();
   renderRecords(); renderWeeks(); renderLevels(); renderMilestones(); renderRookies();
