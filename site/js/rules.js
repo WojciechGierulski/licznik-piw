@@ -51,6 +51,9 @@ export const ACH = [
   { id: "demon", ico: "😈", name: "Demon piwa", desc: "Wbił numer #666" },
   { id: "splitg", ico: "🇮🇪", name: "Split the G", desc: "Przełamał G w Guinnessie (zatwierdzone przez grupę)" },
   { id: "dragon", ico: "🐉", name: "Wejście smoka", desc: "Pierwsze piwo w ciągu godziny od dołączenia do czatu" },
+  { id: "santa", ico: "🎅", name: "Mikołajkowy", desc: "Piwo w Mikołajki (6 grudnia)" },
+  { id: "eve", ico: "🎄", name: "Wigilijny", desc: "Piwo w Wigilię (24 grudnia)" },
+  { id: "nye", ico: "🍾", name: "Sylwestrowy", desc: "Piwo w sylwestra po 20:00" },
 ];
 
 export const achTip = (a, n) => esc(`${a.ico} ${a.name}: ${a.desc}${n > 1 ? ` (zdobyte ×${n})` : ""}`);
@@ -69,7 +72,7 @@ function computeAchievements(weekWinners) {
   const daysOf = people.map(() => new Map());
   const lastT = people.map(() => null);
   const lastDayOf = people.map(() => null);
-  const seenYear = new Set();
+  const seenYear = new Set(), holidays = new Set();
   const dayFirst = new Map(), dayLast = new Map();
   const joined = D.joined || [];
   let lastAny = null;
@@ -96,7 +99,10 @@ function computeAchievements(weekWinners) {
     if (b.k === "c") add(b.p, "clash");
     if (lastT[b.p] === null) add(b.p, "first");
     if (b.dow === 4) add(b.p, "friday");
-    const y = dateOfIdx(b.day).getFullYear();
+    const date = dateOfIdx(b.day), y = date.getFullYear(), md = `${date.getDate()}.${date.getMonth() + 1}`;
+    // holidays count once a year; the drinking day runs until 6:00, so 1:00 on 1 January is still New Year's Eve
+    const holiday = md === "6.12" ? "santa" : md === "24.12" ? "eve" : md === "31.12" && (b.hour >= 20 || b.hour < 6) ? "nye" : null;
+    if (holiday && !holidays.has(`${b.p} ${holiday} ${y}`)) { holidays.add(`${b.p} ${holiday} ${y}`); add(b.p, holiday); }
     if (!seenYear.has(y)) { seenYear.add(y); if (beers.find((x) => x.timed) !== b) add(b.p, "newyear"); }
     lastT[b.p] = b.t; lastDayOf[b.p] = b.day;
     daysOf[b.p].set(b.day, (daysOf[b.p].get(b.day) || 0) + b.c);
